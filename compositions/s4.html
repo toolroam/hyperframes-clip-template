@@ -1,0 +1,26 @@
+<template>
+  <style>
+    @font-face { font-family: "TRSans"; src: local("PingFang SC"), local("PingFangSC-Regular"); font-weight: 400; }
+    @font-face { font-family: "TRSans"; src: local("PingFangSC-Semibold"), local("PingFang SC Semibold"); font-weight: 600; }
+    #root { position: absolute; inset: 0; display: flex; align-items: center; font-family: "TRSans", sans-serif; color: #f2efe8; }
+    #s4-wrap { position: relative; margin-left: 160px; width: 1600px; }
+    #s4-line { font-size: 120px; font-weight: 600; margin: 0; letter-spacing: 4px; white-space: nowrap; }
+    #s4-line em { font-style: normal; color: #e0a458; }
+    #s4-url { font-size: 56px; color: #c9cbd1; margin: 56px 0 0 0; font-family: "TRSans", sans-serif; letter-spacing: 1px; }
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1920" data-height="1080">
+    <div id="s4-wrap">
+      <h2 id="s4-line">开源 · <em>Apache 2.0</em></h2>
+      <p id="s4-url">github.com/heygen-com/hyperframes</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s4-line", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.9, ease: "power4.out" }, 0);
+      tl.fromTo("#s4-url", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 0.6);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s4"] = tl;
+    })();
+  </script>
+</template>

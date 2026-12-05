@@ -1,0 +1,36 @@
+<template>
+  <style>
+    @font-face { font-family: "TRSans"; src: local("PingFang SC"), local("PingFangSC-Regular"); font-weight: 400; }
+    @font-face { font-family: "TRSans"; src: local("PingFangSC-Semibold"), local("PingFang SC Semibold"); font-weight: 600; }
+    #root { position: absolute; inset: 0; display: flex; align-items: center; font-family: "TRSans", sans-serif; color: #f2efe8; }
+    #s3-wrap { position: relative; margin-left: 160px; width: 1600px; }
+    #s3-head { font-size: 48px; color: #9a9ca3; margin: 0 0 56px 0; font-weight: 400; letter-spacing: 2px; }
+    #s3-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 120px; row-gap: 72px; }
+    .s3-cell .s3-v { font-size: 140px; white-space: nowrap; font-weight: 600; line-height: 1.1; }
+    .s3-cell .s3-v small { font-size: 64px; font-weight: 400; margin-left: 16px; color: #e0a458; }
+    .s3-cell .s3-k { font-size: 44px; color: #9a9ca3; margin-top: 12px; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1920" data-height="1080">
+    <div id="s3-wrap">
+      <p id="s3-head">本片实测</p>
+      <div id="s3-grid">
+        <div id="s3-c1" class="s3-cell"><div class="s3-v">480<small>帧</small></div><div class="s3-k">16 秒 · 1080p · 30fps</div></div>
+        <div id="s3-c2" class="s3-cell"><div class="s3-v">5<small>秒左右</small></div><div class="s3-k">渲染耗时</div></div>
+        <div id="s3-c3" class="s3-cell"><div class="s3-v">0.8<small>MB</small></div><div class="s3-k">成片大小</div></div>
+        <div id="s3-c4" class="s3-cell"><div class="s3-v">M4 Max</div><div class="s3-k">本地 Mac 渲染</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s3-head", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+      ["#s3-c1", "#s3-c2", "#s3-c3", "#s3-c4"].forEach(function (s, i) {
+        tl.fromTo(s, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 0.5 + i * 0.35);
+      });
+      tl.to("#s3-wrap", { opacity: 0, duration: 0.25, ease: "power2.in" }, 3.7);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s3"] = tl;
+    })();
+  </script>
+</template>

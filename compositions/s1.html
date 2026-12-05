@@ -1,0 +1,26 @@
+<template>
+  <style>
+    @font-face { font-family: "TRSans"; src: local("PingFang SC"), local("PingFangSC-Regular"); font-weight: 400; }
+    @font-face { font-family: "TRSans"; src: local("PingFangSC-Semibold"), local("PingFang SC Semibold"); font-weight: 600; }
+    #root { position: absolute; inset: 0; display: flex; align-items: center; font-family: "TRSans", sans-serif; color: #f2efe8; }
+    #s1-wrap { position: relative; margin-left: 160px; width: 1600px; }
+    #s1-title { font-size: 136px; font-weight: 600; letter-spacing: 4px; white-space: nowrap; margin: 0; line-height: 1.2; }
+    #s1-title em { font-style: normal; color: #e0a458; }
+    #s1-sub { font-size: 48px; font-weight: 400; color: #9a9ca3; margin: 48px 0 0 0; letter-spacing: 2px; }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1920" data-height="1080">
+    <div id="s1-wrap">
+      <h1 id="s1-title">这条视频是一段 <em>HTML</em></h1>
+      <p id="s1-sub">ToolRoam 实测 · HyperFrames</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+            tl.fromTo("#s1-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power4.out" }, 0.4);
+      tl.to("#s1-wrap", { opacity: 0, duration: 0.25, ease: "power2.in" }, 3.2);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s1"] = tl;
+    })();
+  </script>
+</template>

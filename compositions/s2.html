@@ -1,0 +1,32 @@
+<template>
+  <style>
+    @font-face { font-family: "TRSans"; src: local("PingFang SC"), local("PingFangSC-Regular"); font-weight: 400; }
+    @font-face { font-family: "TRSans"; src: local("PingFangSC-Semibold"), local("PingFang SC Semibold"); font-weight: 600; }
+    #root { position: absolute; inset: 0; display: flex; align-items: center; font-family: "TRSans", sans-serif; color: #f2efe8; }
+    #s2-wrap { position: relative; margin-left: 160px; width: 1600px; }
+    #s2-head { font-size: 48px; color: #9a9ca3; margin: 0 0 64px 0; font-weight: 400; letter-spacing: 2px; }
+    .s2-step { display: flex; align-items: baseline; margin: 0 0 52px 0; }
+    .s2-num { font-size: 88px; font-weight: 600; color: #e0a458; width: 150px; font-family: "TRSans", sans-serif; }
+    .s2-text { font-size: 88px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1920" data-height="1080">
+    <div id="s2-wrap">
+      <p id="s2-head">它是这样做出来的</p>
+      <div id="s2-a" class="s2-step"><span class="s2-num">1</span><span class="s2-text">写 HTML 和动画时间线</span></div>
+      <div id="s2-b" class="s2-step"><span class="s2-num">2</span><span class="s2-text">无头 Chrome 逐帧截图</span></div>
+      <div id="s2-c" class="s2-step"><span class="s2-num">3</span><span class="s2-text">FFmpeg 编码成 MP4</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s2-head", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+      tl.fromTo("#s2-a", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.7, ease: "expo.out" }, 0.6);
+      tl.fromTo("#s2-b", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.7, ease: "expo.out" }, 1.7);
+      tl.fromTo("#s2-c", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.7, ease: "expo.out" }, 2.8);
+      tl.to("#s2-wrap", { opacity: 0, duration: 0.25, ease: "power2.in" }, 4.2);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s2"] = tl;
+    })();
+  </script>
+</template>
